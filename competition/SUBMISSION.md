@@ -7,7 +7,7 @@
 - Best-use tracks: modal, nebius, openrouter, firecrawl
 - Team lead: @ParamDave5
 - Branch of the public fork that holds the final code: competition
-- Writeup: TODO
+- Writeup: https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeup
 
 ## What changed and why
 

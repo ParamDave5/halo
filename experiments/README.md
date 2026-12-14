@@ -13,4 +13,8 @@ Each RL round starts from the previous round's adapter, with the merged SFT epoc
 
 Halo changes, both from `pipeline/rl_v25_halo.py`: a `mean` advantage method, and `scripts/training/grpo/offline_v25.py`, a copy of `offline.py` that loads the previous adapter before training.
 
-These are the scripts as used, not a packaged end-to-end run. Paths in the configs point to our container mounts and must be changed. The A1 config is not included. The job launchers expect our private Hugging Face bucket.
+Extra packages are in `requirements.txt`. The chat template is `configs/inkling2_effort07.jinja`.
+
+The SFT dataset repo also holds the development and test splits (`dev`, `bench`, `guardian_test`, `heldout_v24`, `sealed`).
+
+These are the scripts as used, not a packaged end-to-end run. Paths in the configs point to our container mounts and must be changed. The A1 config is not included. The job launchers expect our private Hugging Face bucket. The early Modal orchestrator (`rl_v25_round.py`) refers to scripts that are not included; the v27 rounds do not use it.
