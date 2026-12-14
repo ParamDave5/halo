@@ -56,7 +56,7 @@ base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "python competition/eval.py --seed 0"       # ONE command that reproduces your result
-  config: "experiments/configs/v27_R2.yaml"        # path of the configuration it uses, if any
+  config: "experiments/configs/rl_round5.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
@@ -105,8 +105,8 @@ optimization:
 finetune:
   checkpoint: "https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "experiments/configs/v27_R2.yaml"            # path of the Halo config you trained with
-  command: "RL_V25_POLICY_ADAPTER=<v27-R1-adapter> PYTHONPATH=experiments/pipeline torchrun --nproc_per_node=4 scripts/training/grpo/offline_v25.py experiments/configs/v27_R2.yaml"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "experiments/configs/rl_round5.yaml"            # path of the Halo config you trained with
+  command: "RL_V25_POLICY_ADAPTER=<round-4-adapter> PYTHONPATH=experiments/pipeline torchrun --nproc_per_node=4 scripts/training/grpo/offline_v25.py experiments/configs/rl_round5.yaml"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "experiments/pipeline/episode_rows.py"      # path of the code that generated it
   generated_with: ["nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "openai: GPT Luna (checked explanations, wrote no training text)", "nebius and huggingface: thinkingmachines/Inkling-2-Small (RL image judge)"]    # models that generated the data, each as "<service>: <model>"
