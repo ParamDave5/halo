@@ -58,4 +58,5 @@ Success recall is below the base model. Exact-frame accuracy fell during RL. The
 
 ## Acknowledgment
 
-- Rules read and accepted by: TODO
+- Rules read and accepted by: @ParamDave5, 2026-12-14
+- Rules read and accepted by: @AdityaVaradaraj, 2026-12-14
