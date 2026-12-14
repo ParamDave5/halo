@@ -53,7 +53,12 @@ def _robust(rewards: np.ndarray) -> np.ndarray:
     return np.zeros_like(rewards) if iqr == 0 else (rewards - np.median(rewards)) / iqr
 
 
+def _mean(rewards: np.ndarray) -> np.ndarray:
+    return rewards - np.mean(rewards)
+
+
 GROUP_ADVANTAGE_METHODS: dict[str, Callable[[np.ndarray], np.ndarray]] = {
+    "mean": _mean,
     "z_norm": _z_norm,
     "minmax": _minmax,
     "quantile_norm": _quantile_norm,

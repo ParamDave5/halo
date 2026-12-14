@@ -1,0 +1,38 @@
+# Postmortem SFT (Dec 10, approved by the team: "Yes, build it and go ahead with the paid runs"). Read by pm_sft.py,
+# which runs `torchrun --nproc_per_node=8 scripts/training/sft.py <this file>` on 8x H200 and sets warmup_steps
+# (about 5% of all updates) from the row count. Settings as the passed memorisation smoke (pm_smoke_memo3.yaml:
+# Halo 1.3.1, same LoRA, Inkling's end-of-turn token as eos so the stop token is trained), scaled up:
+# 8 GPUs x 1 row x 2 accumulation = 16 rows per update; 3 epochs, a checkpoint per epoch (dev picks epoch 2 or 3);
+# cosine decay from 1e-4. Loss: next-token cross-entropy on the assistant turn only (reasoning, answer, stop token).
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset:
+- /mnt/data/postmortem_sft/train.parquet
+conversation_field: messages
+images_field: images
+reasoning_effort_field: reasoning_effort
+eos_token: "<|content_model_end_sampling|>"
+assistant_message_template: "<|message_model|>"
+train_on_completions_only: true
+packing: false
+max_length: 6144
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+num_train_epochs: 3
+logging_steps: 5
+eval_strategy: "no"
+save_strategy: "epoch"
+report_to: none
+seed: 0
+output_dir: /mnt/ckpt/pm_sft/run2/sft

@@ -1,0 +1,42 @@
+advantage_method: mean
+best_completion_emphasis: 0.0
+chat_template: /mnt/data/postmortem_sft/rl/inkling2_effort07.jinja
+dataset:
+- /mnt/data/postmortem_sft/rl_v25/round1/grpo_train.parquet
+drop_degenerate_groups: true
+eos_token: <|content_model_end_sampling|>
+eval_steps: 30
+eval_strategy: 'no'
+force_chat_template: true
+generate_eval_examples: false
+gradient_accumulation_steps: 20
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+images_field: images
+initial_min_log_prob: -0.5
+kl_beta: 0.03
+learning_rate: 2.0e-05
+logging_steps: 1
+lora_alpha: 64
+lora_dropout: 0.0
+lora_r: 32
+lora_target_modules: .*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear
+loss_type: dapo
+lr_scheduler_type: constant_with_warmup
+max_completion_length: 2048
+max_prompt_length: 8192
+min_log_prob: -3.0
+model_name_or_path: /mnt/ckpt/pm_sft/run2/sft/checkpoint-432_merged_native
+moe_balancing: none
+num_train_epochs: 1
+output_dir: /mnt/ckpt/pm_rl/v25_round1/out
+pad_token: <|endoftext|>
+per_device_eval_batch_size: 1
+per_device_train_batch_size: 1
+policy_gradient_formulation: prob_weighted
+report_to: none
+save_strategy: epoch
+seed: 0
+use_peft: true
+warmup_steps: 1

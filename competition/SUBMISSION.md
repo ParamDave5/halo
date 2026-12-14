@@ -1,45 +1,45 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-inkling
+- Model: thinkingmachines/Inkling-2-Mini
+- Best-use tracks: TODO
+- Team lead: @ParamDave5
+- Branch of the public fork that holds the final code: competition
+- Writeup: TODO
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-trained Inkling 2 Mini with Halo to diagnose robot manipulation episodes from video frames: did it succeed, what kind of failure was it, at which step, and what should have been done differently. Attention-only LoRA supervised fine-tuning teaches the task and report format. Offline GRPO then rewards correct category, step and frame, with an image judge for the corrective action and grounding. In Halo we add a mean-advantage method and an offline GRPO entry point that warm-starts the policy adapter. Training code and configs are in `experiments/`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answers each, flexible scorer: **27.60% (base) to 61.73% (ours)**.
+
+| Metric (percent) | Base | Ours |
+|---|---:|---:|
+| Fully correct | 27.60 | 61.73 |
+| Failed step | 36.48 | 69.89 |
+| Frame within one | 52.25 | 71.07 |
+| Success recall | 81.82 | 71.52 |
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/eval.py --seed 0
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Needs a vLLM server at VLLM_SERVER_URL, started with `--max-model-len 20480 --limit-mm-per-prompt '{"image": 40}'`. 1 GPU (H200), TODO minutes.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+ViFailback and Guardian data. TODO: links and licences.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Success recall is below the base model. Exact-frame accuracy fell during RL. The headline score does not rate the corrective action. The benchmark was reused to choose between candidates.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: TODO
