@@ -60,6 +60,12 @@ On Guardian test rows and on the original-wording ViFailback-Bench questions, bo
 - **Firecrawl:** finding two datasets.
 - **OpenAI and Mistral:** brainstorming, editing code and running some experiments. OpenAI also checked the SFT explanations.
 
+Recorded usage:
+
+- **Modal:** about $203 of GPU time as of December 9, on early experiments, vLLM runs and sampling, before later SFT and RL runs.
+- **Nebius Token Factory:** about $165 as of December 9 across two accounts, for data generation and LLM judging, including early experiments. DeepSeek explanations cost $15.71.
+- **OpenRouter:** 164,001 calls, $16.62, December 5-8, for sampling and evaluation in our early spatial-reasoning experiments.
+
 ## How to reproduce
 
 ```bash
