@@ -17,4 +17,10 @@ Extra packages are in `requirements.txt`. The chat template is `configs/inkling2
 
 The SFT dataset repo also holds the development and test splits (`dev`, `bench`, `guardian_test`, `heldout_v24`, `sealed`).
 
-These are the scripts as used, not a packaged end-to-end run. Paths in the configs point to our container mounts and must be changed. Round 1 started from SFT epoch 2 with no earlier adapter. The job launchers expect our private Hugging Face bucket. The early Modal orchestrator (`rl_v25_round.py`) refers to scripts that are not included; rounds 4 and 5 do not use it.
+## Retrain end to end
+
+`python experiments/retrain.py --out runs` runs SFT, the five RL rounds and the merge from public data. `--dry-run` prints the steps. Intermediate results: [SFT stage model](https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis-sft), [adapters](https://huggingface.co/sheriarty/robot-failure-diagnosis-adapters).
+
+The stage scripts below are the ones we used. `retrain.py`, `retrain_job.sh` and `eval_job.sh` were written for release and have not been run end to end on GPUs.
+
+Paths in the configs point to our container mounts; `retrain.py` overrides them. Round 1 started from SFT epoch 2 with no earlier adapter. The job launchers expect our private Hugging Face bucket. The early Modal orchestrator (`rl_v25_round.py`) refers to scripts that are not included; rounds 4 and 5 do not use it.

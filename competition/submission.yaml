@@ -109,7 +109,7 @@ finetune:
   checkpoint: "https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "experiments/configs/rl_round5.yaml"            # path of the Halo config you trained with
-  command: "RL_V25_POLICY_ADAPTER=<round-4-adapter> PYTHONPATH=experiments/pipeline torchrun --nproc_per_node=4 scripts/training/grpo/offline_v25.py experiments/configs/rl_round5.yaml"           # the training command you ran. Its seed goes in result.seed.
+  command: "python experiments/retrain.py --out runs"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "experiments/pipeline/episode_rows.py"      # path of the code that generated it
   generated_with: ["nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "openai: GPT Luna (checked explanations, wrote no training text)", "nebius and huggingface: thinkingmachines/Inkling-2-Small (RL image judge)"]    # models that generated the data, each as "<service>: <model>"
@@ -162,7 +162,7 @@ writeup: "https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeu
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Sonnet 5.5"}, {name: "coding agent", model: "Astra 6.2"}, {name: "coding agent", model: "Astra 6.3"}, {name: "coding agent", model: "Mistral Large 4"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
-limitations: "Success recall is below the base model (71.5 vs 81.8). Exact-frame accuracy fell during RL. Corrective-action quality is not part of the headline score. The benchmark was reused to choose between candidates. One robot dataset family. Retraining is a chain of stages and is not packaged as one command."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Success recall is below the base model (71.5 vs 81.8). Exact-frame accuracy fell during RL. Corrective-action quality is not part of the headline score. The benchmark was reused to choose between candidates. One robot dataset family. The packaged retraining and eval job scripts have not been run end to end."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

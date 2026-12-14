@@ -27,6 +27,8 @@ Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answer
 ## Public artifacts
 
 - Model: https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis
+- SFT stage model: https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis-sft
+- RL adapters, rounds 1 to 5: https://huggingface.co/sheriarty/robot-failure-diagnosis-adapters
 - SFT data: https://huggingface.co/datasets/varadarajaditya/robot-failure-diagnosis-sft
 - RL data: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-rl
 - Eval data: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-eval
@@ -54,6 +56,14 @@ vllm serve sheriarty/inkling2-mini-robot-failure-diagnosis $FLAGS --limit-mm-per
 # base
 vllm serve thinkingmachines/Inkling-2-Mini --revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 $FLAGS --limit-mm-per-prompt '{"image": 40}'
 ```
+
+On Hugging Face Jobs, eval of base and ours (1x H200) and full retraining (8x H200):
+
+```bash
+hf jobs run --flavor h200 --timeout 3h public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133 bash -c "python3 -c \"import urllib.request;print(urllib.request.urlopen('https://raw.githubusercontent.com/ParamDave5/halo/competition/experiments/eval_job.sh').read().decode())\" | bash"
+```
+
+Retraining is `python experiments/retrain.py --out runs` (SFT, five RL rounds, merge); `experiments/retrain_job.sh` runs it as a job.
 
 ## What it builds on
 
