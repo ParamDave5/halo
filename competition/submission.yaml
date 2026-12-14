@@ -59,7 +59,7 @@ run:
   config: "experiments/configs/rl_round5.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 8        # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -75,7 +75,7 @@ result:
   value: 61.73       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "temperature 0.7, reasoning effort medium, max 8192 tokens, converted ViFailback-Bench (training used ViFailback's training split and Guardian, not the benchmark split); three answers per episode from one seed-0 run per model, base and trained measured in separate jobs"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "temperature 0.7, reasoning effort medium, max 8192 tokens, converted ViFailback-Bench (training used ViFailback's training split and Guardian, not the benchmark split); three answers per episode from one seed-0 run per model, base and trained measured in separate jobs; a one-answer server rerun at seed 0 gave 25.80 base and 62.20 trained"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -162,7 +162,7 @@ writeup: "https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeu
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Sonnet 5.5"}, {name: "coding agent", model: "Astra 6.2"}, {name: "coding agent", model: "Astra 6.3"}, {name: "coding agent", model: "Mistral Large 4"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
-limitations: "Success recall is below the base model (71.5 vs 81.8). Exact-frame accuracy fell during RL. Corrective-action quality is not part of the headline score. The benchmark was reused to choose between candidates. One robot dataset family. The packaged retraining and eval job scripts have not been run end to end."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Success recall is below the base model (71.5 vs 81.8). Exact-frame accuracy fell during RL. Corrective-action quality is not part of the headline score. The benchmark was reused to choose between candidates. One robot dataset family. On Guardian test rows and on the original-wording ViFailback-Bench questions, both trained models score below the base model. The packaged retraining scripts have not been run end to end."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

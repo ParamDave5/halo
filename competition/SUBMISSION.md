@@ -26,6 +26,22 @@ Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answer
 
 Training used ViFailback's training split and Guardian data. The 500 evaluation episodes come from ViFailback's separate benchmark split (ViFailback-Bench).
 
+### Server rerun
+
+A separate rerun on a vLLM server, one answer per episode, seed 0, for all three models (percent):
+
+| Test | Base | SFT | Ours |
+|---|---:|---:|---:|
+| Benchmark, fully correct | 25.80 | 55.40 | 62.20 |
+| Benchmark, joint accuracy | 15.03 | 36.53 | 43.26 |
+| Development set, fully correct | 52.27 | 66.97 | 69.33 |
+| Sealed set, fully correct | 43.59 | 61.54 | 64.10 |
+| Guardian, outcome and category | 67.61 | 59.86 | 60.74 |
+| Original-wording benchmark, Lite | 57.62 | 44.76 | 49.52 |
+| Original-wording benchmark, Hard | 66.34 | 27.17 | 34.78 |
+
+On Guardian test rows and on the original-wording ViFailback-Bench questions, both trained models score below the base model.
+
 ## Public artifacts
 
 - Model: https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis
@@ -73,7 +89,7 @@ ViFailback (MIT) and Guardian (Apache-2.0) robot failure data, BridgeData V2 ima
 
 ## Limits
 
-Success recall is below the base model. Exact-frame accuracy fell during RL. The headline score does not rate the corrective action. The benchmark was reused to choose between candidates.
+Success recall is below the base model. On Guardian test rows and on the original-wording ViFailback-Bench questions, both trained models score below the base model. Exact-frame accuracy fell during RL. The headline score does not rate the corrective action. The benchmark was reused to choose between candidates.
 
 ## Acknowledgment
 
