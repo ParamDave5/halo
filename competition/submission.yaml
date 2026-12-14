@@ -115,7 +115,7 @@ finetune:
   generated_with: ["nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "openai: GPT Luna (checked explanations, wrote no training text)", "nebius and huggingface: thinkingmachines/Inkling-2-Small (RL image judge)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python competition/eval.py --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/param_dave/status/2132378784741613636"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
