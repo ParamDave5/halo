@@ -4,8 +4,8 @@ Only the chain that produced the submitted weights is here: SFT, then v26 A1, A2
 
 | Stage | Code | Config | Data |
 |---|---|---|---|
-| Data conversion | `pipeline/build_sft.py`, `vifailback.py`, `guardian.py`, `sft_schema.py` | | ViFailback, Guardian |
-| SFT (2 epochs kept of 3, 8x H200) | `pipeline/pm_sft.py` | `configs/sft.yaml` | SFT training set |
+| Data conversion | `pipeline/build_pilot.py`, `episode_rows.py`, `vifailback.py`, `guardian.py`, then `pilot_teacher.py` (explanations) and `review_openai.py` (checks) | | ViFailback, Guardian |
+| SFT (2 epochs kept of 3, 8x H200) | `pipeline/pm_sft.py` | `configs/sft.yaml` | [SFT training set](https://huggingface.co/datasets/varadarajaditya/robot-failure-diagnosis-sft) |
 | Offline GRPO v26 A1-A3 | `pipeline/rl_v26_campaign.py`, `rl_frame_ab.py` | `configs/v26_A2.yaml`, `v26_A3.yaml` | `v26_A1-A3.parquet` |
 | Offline GRPO v27 R1-R2 | `pipeline/rl_v27.py` | `configs/v27_R1.yaml`, `v27_R2.yaml` | `v27_R1-R2.parquet` |
 

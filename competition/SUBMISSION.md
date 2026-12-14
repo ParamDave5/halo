@@ -4,7 +4,7 @@
 
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini
-- Best-use tracks: TODO
+- Best-use tracks: modal, nebius, openrouter, firecrawl
 - Team lead: @ParamDave5
 - Branch of the public fork that holds the final code: competition
 - Writeup: TODO
@@ -24,6 +24,22 @@ Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answer
 | Frame within one | 52.25 | 71.07 |
 | Success recall | 81.82 | 71.52 |
 
+## Public artifacts
+
+- Model: https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis
+- SFT data: https://huggingface.co/datasets/varadarajaditya/robot-failure-diagnosis-sft
+- RL data: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-rl
+- Eval data: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-eval
+
+## Platforms used
+
+- **Modal:** all SFT training and RL experiments.
+- **Hugging Face:** RL training on HF Jobs; model and dataset hosting.
+- **Nebius Token Factory:** data modification for SFT and RL (DeepSeek explanations and rewrites), data curation, and LLM-as-judge.
+- **OpenRouter:** data validation, curation and formatting.
+- **Firecrawl:** finding two datasets.
+- **OpenAI and Mistral:** brainstorming, editing code and running some experiments. OpenAI also checked the SFT explanations.
+
 ## How to reproduce
 
 ```bash
@@ -34,7 +50,7 @@ Needs a vLLM server at VLLM_SERVER_URL, started with `--max-model-len 20480 --li
 
 ## What it builds on
 
-ViFailback and Guardian data. TODO: links and licences.
+ViFailback (MIT) and Guardian (Apache-2.0) robot failure data, and Thinking Machines' Inkling 2 Mini (Apache-2.0).
 
 ## Limits
 
