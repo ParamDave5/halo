@@ -6,7 +6,7 @@ Start the server with: --max-model-len 20480 --limit-mm-per-prompt '{"image": 40
 Fully correct = outcome, failure category and, on failed episodes, the failed step all match.
 The scorer accepts any layout it can read the fields from, so a model is not penalised for format.
 """
-import argparse, base64, json, os, re, urllib.request
+import argparse, base64, json, os, re, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import pyarrow.parquet as pq
@@ -65,8 +65,14 @@ def score(output, gold_text):
 def post(url, body=None):
     req = urllib.request.Request(url, data=body and json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=3600) as r:
-        return json.load(r)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=3600) as r:
+                return json.load(r)
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(5 * 2 ** attempt)
 
 
 def main():

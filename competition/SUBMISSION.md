@@ -46,11 +46,18 @@ Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answer
 python competition/eval.py --seed 0
 ```
 
-Needs a vLLM server at VLLM_SERVER_URL, started with `--max-model-len 20480 --limit-mm-per-prompt '{"image": 40}'`. 1 GPU (H200), TODO minutes.
+Needs a vLLM server at VLLM_SERVER_URL on the `halo:vllm-0.34.0rc1.dev1133` image, 1 GPU (H200):
+
+```bash
+FLAGS='--max-model-len 20480 --gpu-memory-utilization 0.90 --moe-backend triton'
+vllm serve sheriarty/inkling2-mini-robot-failure-diagnosis $FLAGS --limit-mm-per-prompt '{"image": 40}'
+# base
+vllm serve thinkingmachines/Inkling-2-Mini --revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 $FLAGS --limit-mm-per-prompt '{"image": 40}'
+```
 
 ## What it builds on
 
-ViFailback (MIT) and Guardian (Apache-2.0) robot failure data, and Thinking Machines' Inkling 2 Mini (Apache-2.0).
+ViFailback (MIT) and Guardian (Apache-2.0) robot failure data, BridgeData V2 images (CC BY 4.0), and Thinking Machines' Inkling 2 Mini (Apache-2.0).
 
 ## Limits
 
