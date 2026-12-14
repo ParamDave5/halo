@@ -96,7 +96,7 @@ optimization:
   category: ""
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: "SFT: https://huggingface.co/datasets/varadarajaditya/robot-failure-diagnosis-sft ; RL: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-rl"
+  dataset: ""
   subset: ""
   dataset_reason: ""
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
@@ -110,7 +110,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "experiments/configs/rl_round5.yaml"            # path of the Halo config you trained with
   command: "python experiments/retrain.py --out runs"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "SFT: https://huggingface.co/datasets/varadarajaditya/robot-failure-diagnosis-sft ; RL: https://huggingface.co/datasets/sheriarty/robot-failure-diagnosis-rl"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "experiments/pipeline/episode_rows.py"      # path of the code that generated it
   generated_with: ["nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "openai: GPT Luna (checked explanations, wrote no training text)", "nebius and huggingface: thinkingmachines/Inkling-2-Small (RL image judge)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python competition/eval.py --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
