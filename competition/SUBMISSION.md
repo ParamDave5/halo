@@ -91,6 +91,12 @@ ViFailback (MIT) and Guardian (Apache-2.0) robot failure data, BridgeData V2 ima
 
 Success recall is below the base model. On Guardian test rows and on the original-wording ViFailback-Bench questions, both trained models score below the base model. Exact-frame accuracy fell during RL. The headline score does not rate the corrective action. The benchmark was reused to choose between candidates.
 
+## Agent traces
+
+Redacted session records: https://huggingface.co/spaces/varadarajaditya/robot-failure-diagnosis-agent-traces
+
+Sessions 4 to 6 were added in https://huggingface.co/spaces/varadarajaditya/robot-failure-diagnosis-agent-traces/discussions/1.
+
 ## Acknowledgment
 
 - Rules read and accepted by: @ParamDave5, 2026-12-14

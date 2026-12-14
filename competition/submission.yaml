@@ -161,7 +161,7 @@ writeup: "https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeu
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Sonnet 5.5"}, {name: "coding agent", model: "Astra 6.2"}, {name: "coding agent", model: "Astra 6.3"}, {name: "coding agent", model: "Mistral Large 4"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
+notes: "Sessions 4 to 6 were added in https://huggingface.co/spaces/varadarajaditya/robot-failure-diagnosis-agent-traces/discussions/1."           # free form: anything else the judges should know
 limitations: "Success recall is below the base model (71.5 vs 81.8). Exact-frame accuracy fell during RL. Corrective-action quality is not part of the headline score. The benchmark was reused to choose between candidates. One robot dataset family. On Guardian test rows and on the original-wording ViFailback-Bench questions, both trained models score below the base model. The packaged retraining scripts have not been run end to end."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
