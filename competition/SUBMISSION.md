@@ -24,6 +24,8 @@ Fully correct diagnosis on 500 converted ViFailback-Bench episodes, three answer
 | Frame within one | 52.25 | 71.07 |
 | Success recall | 81.82 | 71.52 |
 
+Training used ViFailback's training split and Guardian data. The 500 evaluation episodes come from ViFailback's separate benchmark split (ViFailback-Bench).
+
 ## Public artifacts
 
 - Model: https://huggingface.co/sheriarty/inkling2-mini-robot-failure-diagnosis

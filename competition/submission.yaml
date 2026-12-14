@@ -75,7 +75,7 @@ result:
   value: 61.73       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "temperature 0.7, reasoning effort medium, max 8192 tokens, converted ViFailback-Bench; three answers per episode from one seed-0 run per model, base and trained measured in separate jobs"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "temperature 0.7, reasoning effort medium, max 8192 tokens, converted ViFailback-Bench (training used ViFailback's training split and Guardian, not the benchmark split); three answers per episode from one seed-0 run per model, base and trained measured in separate jobs"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
